@@ -1,0 +1,73 @@
+# Ghostty - Earthrise (minimal)
+# Palette sampled from the Earthrise background image:
+#   space black #010102 | earth clouds #dce2e9 / #edf3fb | earth blue #6f91b4
+#   lunar surface warm grey #554c45 / #443d37
+# Docs: https://ghostty.org/docs/config
+# Install: copy this folder's files into ~/.config/ghostty/ (see README / install.sh)
+
+# --- Palette ---
+background = #060708
+foreground = #d6dde5
+cursor-color = #8fb8dd
+cursor-text = #060708
+selection-background = #2f3e4c
+selection-foreground = #e8eef4
+
+palette = 0=#101315
+palette = 1=#b0756e
+palette = 2=#7d9f88
+palette = 3=#bfae8d
+palette = 4=#7ea6c9
+palette = 5=#9a8fb0
+palette = 6=#84b8bd
+palette = 7=#b9c0c6
+palette = 8=#757b76
+palette = 9=#c98a80
+palette = 10=#90b7a0
+palette = 11=#d6c6a3
+palette = 12=#a8c9e6
+palette = 13=#b8abcc
+palette = 14=#a3d2d6
+palette = 15=#edf2f7
+
+# --- Font ---
+font-family = Hack
+font-family = Noto Sans Mono
+font-size = 11.5
+font-thicken = true
+adjust-cell-height = 10%
+
+# --- Window: opaque, sharp Earthrise inside ---
+# (blurred version: earthrise-soft.jpg). The star shader has the earth/moon
+# positions of earthrise.jpg baked in - if you swap the image or change
+# background-image-fit/position, the stars won't line up anymore.
+background-opacity = 1.0
+background-image = ~/.config/ghostty/earthrise.jpg
+background-image-opacity = 0.14
+background-image-fit = cover
+background-image-position = bottom-center
+background-image-repeat = false
+window-padding-x = 16
+window-padding-y = 12
+window-padding-balance = true
+mouse-hide-while-typing = true
+confirm-close-surface = false
+
+# --- Shaders (applied in order) ---
+# stars + constellations + shooting stars on the black space of the image
+custom-shader = ~/.config/ghostty/shaders/starfield.glsl
+# Neovide-style cursor trail (sahaj-b/ghostty-cursor-shaders)
+custom-shader = ~/.config/ghostty/shaders/cursor_warp.glsl
+custom-shader-animation = true
+
+# --- Cursor & behavior: filled block, steady ---
+cursor-style = block
+cursor-style-blink = false
+# stop shell integration from switching the cursor to a bar at the prompt
+shell-integration-features = no-cursor
+copy-on-select = clipboard
+
+# --- Keybinds ---
+keybind = ctrl+shift+t=new_tab
+keybind = ctrl+shift+w=close_surface
+keybind = ctrl+shift+comma=reload_config
